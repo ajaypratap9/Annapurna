@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annapurna Setu - Sustainable Food Bridge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Fixed Top Header - Instagram Style -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1 class="app-logo">Annapurna Setu</h1>
+            <div class="header-actions">
+                <button class="header-icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="header-icon-btn" id="aiCallBtn">
+                    <i class="fas fa-robot"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="mainContent">
+        
+        <!-- Screen 1: Smart Marketplace (Default) -->
+        <div class="screen active" id="marketplace">
+            <!-- Instagram Stories Section -->
+            <div class="stories-section">
+                <div class="stories-scroll">
+                    <div class="story-item active" data-category="all">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&h=100&fit=crop&auto=format" alt="All Categories">
+                        </div>
+                        <span class="story-label">All</span>
+                    </div>
+                    <div class="story-item" data-category="vegetables">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=100&h=100&fit=crop&auto=format" alt="Vegetables">
+                        </div>
+                        <span class="story-label">Vegetables</span>
+                    </div>
+                    <div class="story-item" data-category="fruits">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=100&h=100&fit=crop&auto=format" alt="Fruits">
+                        </div>
+                        <span class="story-label">Fruits</span>
+                    </div>
+                    <div class="story-item" data-category="dairy">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=100&h=100&fit=crop&auto=format" alt="Dairy">
+                        </div>
+                        <span class="story-label">Dairy</span>
+                    </div>
+                    <div class="story-item" data-category="grains">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=100&h=100&fit=crop&auto=format" alt="Grains">
+                        </div>
+                        <span class="story-label">Grains</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for fresh produce..." id="searchInput">
+                </div>
+            </div>
+
+            <!-- Instagram-style Product Feed -->
+            <div class="products-feed" id="productsGrid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Screen 2: AI Meal Planner -->
+        <div class="screen" id="mealPlanner">
+            <div class="meal-planner-header">
+                <h2>AI Meal Planner</h2>
+                <p class="meal-planner-subtitle">Powered by Gemini AI</p>
+            </div>
+            
+            <div class="preferences-card" id="preferencesCard">
+                <h3>Tell us about your preferences</h3>
+                <div class="preference-item">
+                    <label>Family Size:</label>
+                    <select id="familySizeSelect" class="form-control">
+                        <option value="1">1 person</option>
+                        <option value="2" selected>2 people</option>
+                        <option value="3">3 people</option>
+                        <option value="4">4 people</option>
+                        <option value="5">5+ people</option>
+                    </select>
+                </div>
+                <div class="preference-item">
+                    <label>Health Goals:</label>
+                    <select id="healthGoalSelect" class="form-control">
+                        <option value="general-health">General Health</option>
+                        <option value="weight-loss">Weight Loss</option>
+                        <option value="muscle-gain">Muscle Gain</option>
+                        <option value="diabetes-friendly">Diabetes Friendly</option>
+                    </select>
+                </div>
+                <div class="preference-item">
+                    <label>Dietary Preferences:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="vegetarian" value="vegetarian" checked> Vegetarian
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="vegan" value="vegan"> Vegan
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="glutenFree" value="gluten-free"> Gluten-Free
+                        </label>
+                    </div>
+                </div>
+                <button class="btn btn--primary btn--full-width" id="generateAIPlanBtn">
+                    <i class="fas fa-magic"></i> Generate AI Meal Plan
+                </button>
+            </div>
+
+            <div class="meal-plan-display" id="mealPlanDisplay" style="display: none;">
+                <div class="week-navigation">
+                    <button class="week-nav-btn" id="prevWeek">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="week-title" id="weekTitle">This Week</span>
+                    <button class="week-nav-btn" id="nextWeek">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="meal-calendar" id="mealCalendar">
+                    <!-- AI-generated meal plan will be displayed here -->
+                </div>
+
+                <div class="meal-actions">
+                    <button class="btn btn--secondary" id="generateShoppingListBtn">
+                        <i class="fas fa-list"></i> Add to Shopping List
+                    </button>
+                    <button class="btn btn--outline" id="regeneratePlanBtn">
+                        <i class="fas fa-refresh"></i> Regenerate Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Leftover Genius -->
+        <div class="screen" id="leftoverGenius">
+            <div class="leftover-header">
+                <h2>Leftover Genius</h2>
+                <p>AI-powered recipe suggestions from your leftovers</p>
+            </div>
+
+            <div class="ingredient-input-section">
+                <label for="leftoverInput">What leftovers do you have?</label>
+                <div class="input-with-ai">
+                    <textarea id="leftoverInput" placeholder="e.g., leftover rice, some vegetables, paneer, rotis..." rows="4"></textarea>
+                    <div class="ai-badge">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Powered</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn--primary btn--full-width" id="getRecipeSuggestionsBtn">
+                    <i class="fas fa-lightbulb"></i> Get Recipe Suggestions
+                </button>
+            </div>
+
+            <div class="recipe-suggestions" id="recipeSuggestions">
+                <!-- AI-generated recipe suggestions will appear here -->
+            </div>
+        </div>
+
+        <!-- Screen 4: Community Sharing -->
+        <div class="screen" id="communitySharing">
+            <div class="community-header">
+                <h2>Community Sharing</h2>
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="browse">Browse Food</button>
+                    <button class="tab-btn" data-tab="list">Share Food</button>
+                </div>
+            </div>
+
+            <!-- Browse Food Tab -->
+            <div class="tab-content active" id="browseTab">
+                <div class="community-grid" id="communityGrid">
+                    <!-- Community posts will be populated here -->
+                </div>
+            </div>
+
+            <!-- Share Food Tab -->
+            <div class="tab-content" id="listTab">
+                <form class="share-food-form" id="shareFoodForm">
+                    <div class="form-group">
+                        <label for="foodDescription">Food Description</label>
+                        <input type="text" id="foodDescription" class="form-control" placeholder="e.g., Homemade Kheer - 4 servings" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="foodQuantity">Quantity/Serves</label>
+                        <input type="text" id="foodQuantity" class="form-control" placeholder="e.g., Serves 4 people" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pickupLocation">Pickup Location</label>
+                        <input type="text" id="pickupLocation" class="form-control" placeholder="e.g., Bandra West, Mumbai" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="availableUntil">Available Until</label>
+                        <input type="datetime-local" id="availableUntil" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary btn--full-width">
+                        <i class="fas fa-plus"></i> Share Food
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Navigation - Instagram Style -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-screen="marketplace">
+            <i class="fas fa-store"></i>
+            <span>Marketplace</span>
+        </button>
+        <button class="nav-btn" data-screen="mealPlanner">
+            <i class="fas fa-brain"></i>
+            <span>AI Planner</span>
+        </button>
+        <button class="nav-btn" data-screen="leftoverGenius">
+            <i class="fas fa-lightbulb"></i>
+            <span>Leftovers</span>
+        </button>
+        <button class="nav-btn" data-screen="communitySharing">
+            <i class="fas fa-users"></i>
+            <span>Community</span>
+        </button>
+    </nav>
+
+    <!-- Modals -->
+    
+    <!-- Product Detail Modal -->
+    <div class="modal hidden" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalProductName">Product Name</h3>
+                <button class="modal-close" id="closeProductModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="product-detail">
+                    <div class="product-detail-image">
+                        <img id="modalProductImage" src="" alt="Product Image">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-price" id="modalProductPrice">₹0/kg</p>
+                        <p class="product-farmer" id="modalProductFarmer">Farmer Name</p>
+                        <div class="engagement-stats">
+                            <span class="likes-count" id="modalProductLikes">0 likes</span>
+                            <span class="time-posted" id="modalProductTime">0 hours ago</span>
+                        </div>
+                        <div class="quantity-selector">
+                            <label for="quantityInput">Quantity:</label>
+                            <div class="quantity-controls">
+                                <button type="button" class="quantity-btn" id="decreaseQty">-</button>
+                                <input type="number" id="quantityInput" value="1" min="1" max="50">
+                                <button type="button" class="quantity-btn" id="increaseQty">+</button>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary btn--full-width" id="addToCartModal">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal hidden" id="loadingModal">
+        <div class="modal-content loading-modal">
+            <div class="spinner"></div>
+            <p id="loadingText">Generating your meal plan...</p>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal hidden" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <button class="modal-close" id="closeCartModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be populated here -->
+                </div>
+                <div class="cart-total">
+                    <strong>Total: ₹<span id="cartTotal">0</span></strong>
+                </div>
+                <button class="btn btn--primary btn--full-width" id="checkoutBtn">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div class="modal hidden" id="recipeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="recipeModalTitle">Recipe Details</h3>
+                <button class="modal-close" id="closeRecipeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="recipeModalBody">
+                <!-- Recipe details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
